@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <main class="app">
+
+    <header class="top">
+      <h1>Expense Tracker</h1>
+      <p>Know where your money goes.</p>
+    </header>
+
+    <section class="hero">
+      <p class="hero-label">Total balance</p>
+      <h2 id="balance">₹0</h2>
+      <div class="ratio" aria-hidden="true"><span id="ratio-bar"></span></div>
+      <div class="hero-stats">
+        <div>
+          <p class="stat-label"><i class="dot in"></i>Income</p>
+          <p class="stat-value" id="Income">₹0</p>
+        </div>
+        <div>
+          <p class="stat-label"><i class="dot out"></i>Expense</p>
+          <p class="stat-value" id="Expense">₹0</p>
+        </div>
+      </div>
+    </section>
+
+    <form id="Transaction-form" class="panel">
+      <h3>Add transaction</h3>
+
+      <div class="toggle" role="group" aria-label="Transaction type">
+        <button type="button" class="seg active in" data-type="income">Income</button>
+        <button type="button" class="seg out" data-type="expense">Expense</button>
+      </div>
+      <input type="hidden" id="type" value="income">
+
+      <div class="amount-wrap">
+        <span>₹</span>
+        <input type="number" id="amount" placeholder="0" min="0" step="any" required aria-label="Amount">
+      </div>
+
+      <input type="text" id="Description" placeholder="What was it for?" required>
+
+      <div class="row">
+        <select id="category" aria-label="Category">
+          <option value="Salary">💼 Salary</option>
+          <option value="Food">🍔 Food</option>
+          <option value="Shopping">🛍️ Shopping</option>
+          <option value="Travel">✈️ Travel</option>
+          <option value="Other">📦 Other</option>
+        </select>
+        <input type="date" id="date" required aria-label="Date">
+      </div>
+
+      <button type="submit" class="add">Add transaction</button>
+    </form>
+
+    <section class="panel">
+      <h3>Spending by category</h3>
+      <div class="chart-wrap" id="chart-wrap">
+        <div class="pie" id="pie" role="img" aria-label="Pie chart of expenses by category">
+          <div class="pie-hole">
+            <strong id="pie-total">₹0</strong>
+            <small>spent</small>
+          </div>
+        </div>
+        <ul class="legend" id="legend"></ul>
+      </div>
+      <p id="pie-empty" class="empty">Add an expense to see where your money goes.</p>
+    </section>
+
+    <section class="panel">
+      <div class="list-head">
+        <h3>Transactions</h3>
+        <div class="filters" role="group" aria-label="Filter">
+          <button type="button" class="chip active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="income">Income</button>
+          <button type="button" class="chip" data-filter="expense">Expense</button>
+        </div>
+      </div>
+      <ul id="list"></ul>
+      <p id="empty" class="empty">Nothing here yet. Add your first transaction above.</p>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="index.js"></script>
+</body>
+</html>
